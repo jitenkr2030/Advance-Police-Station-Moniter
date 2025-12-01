@@ -1,0 +1,33 @@
+{
+  "name": "police-station-monitor-agent",
+  "version": "1.0.0",
+  "description": "Monitoring agent for police station devices",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "install-service": "node scripts/install-service.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "police",
+    "monitoring",
+    "agent",
+    "iot"
+  ],
+  "author": "Matrix Agent",
+  "license": "PROPRIETARY",
+  "dependencies": {
+    "socket.io-client": "^4.6.1",
+    "chokidar": "^3.5.3",
+    "systeminformation": "^5.17.12",
+    "dotenv": "^16.0.3",
+    "node-schedule": "^2.1.1"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

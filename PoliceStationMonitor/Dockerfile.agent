@@ -1,0 +1,32 @@
+# Police Station Monitoring Agent
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apk add --no-cache \
+    bash \
+    curl \
+    procps \
+    lsof \
+    net-tools
+
+# Copy package files
+COPY agent/package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy agent code
+COPY agent/ ./
+
+# Create directories
+RUN mkdir -p /var/log/police-monitor \
+    /var/fir \
+    /var/cctv \
+    /var/evidence \
+    /var/biometric
+
+# Start agent
+CMD ["node", "agent.js"]

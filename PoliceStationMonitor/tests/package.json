@@ -1,0 +1,43 @@
+{
+  "name": "police-station-monitor-tests",
+  "version": "1.0.0",
+  "description": "Test suite for Police Station Monitoring Platform",
+  "scripts": {
+    "test": "jest",
+    "test:unit": "jest --testPathPattern=tests/unit",
+    "test:integration": "jest --testPathPattern=tests/integration",
+    "test:e2e": "jest --testPathPattern=tests/e2e",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:ci": "jest --ci --coverage --maxWorkers=2"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "@types/jest": "^29.5.11",
+    "@types/supertest": "^6.0.1",
+    "mongodb-memory-server": "^9.1.3",
+    "socket.io-client": "^4.6.1",
+    "axios": "^1.6.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "./coverage",
+    "collectCoverageFrom": [
+      "server/**/*.js",
+      "agent/**/*.js",
+      "!**/node_modules/**",
+      "!**/tests/**"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],
+    "testTimeout": 10000
+  },
+  "author": "Matrix Agent",
+  "license": "Proprietary"
+}

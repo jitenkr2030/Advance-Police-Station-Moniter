@@ -1,0 +1,429 @@
+{
+  "info": {
+    "name": "Police Station Monitoring Platform API",
+    "description": "Complete API collection for the Police Station Monitoring Platform with all endpoints, authentication, and WebSocket examples.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "PS001_CCTV_001",
+      "type": "string"
+    },
+    {
+      "key": "stationId",
+      "value": "PS001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('authToken', jsonData.data.token);",
+                  "    pm.environment.set('authToken', jsonData.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"officer123\",\n  \"password\": \"securePassword123\",\n  \"stationId\": \"PS001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Authenticate user and obtain JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"your_refresh_token_here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "refresh"]
+            },
+            "description": "Refresh expired JWT token"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Server Health",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check server health status"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "Get All Devices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices?stationId={{stationId}}&status=online",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "devices"],
+              "query": [
+                {
+                  "key": "stationId",
+                  "value": "{{stationId}}",
+                  "description": "Filter by station ID"
+                },
+                {
+                  "key": "status",
+                  "value": "online",
+                  "description": "Filter by status (online/offline/warning/critical)"
+                },
+                {
+                  "key": "deviceType",
+                  "value": "CCTV",
+                  "description": "Filter by device type",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retrieve all devices with optional filtering"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "devices", "{{deviceId}}"]
+            },
+            "description": "Get detailed information about a specific device"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stationName\": \"Updated Station Name\",\n  \"location\": {\n    \"latitude\": 28.6139,\n    \"longitude\": 77.2090,\n    \"address\": \"New Address\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "devices", "{{deviceId}}"]
+            },
+            "description": "Update device information"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices/{{deviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "devices", "{{deviceId}}"]
+            },
+            "description": "Remove a device from the system"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Stations",
+      "item": [
+        {
+          "name": "Get All Stations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stations?state=Delhi&status=active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stations"],
+              "query": [
+                {
+                  "key": "state",
+                  "value": "Delhi",
+                  "description": "Filter by state"
+                },
+                {
+                  "key": "district",
+                  "value": "Central Delhi",
+                  "description": "Filter by district",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Filter by status"
+                }
+              ]
+            },
+            "description": "Retrieve all police stations"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Station",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stationId\": \"PS002\",\n  \"name\": \"North Police Station\",\n  \"district\": \"North Delhi\",\n  \"state\": \"Delhi\",\n  \"pincode\": \"110009\",\n  \"location\": {\n    \"latitude\": 28.7041,\n    \"longitude\": 77.1025,\n    \"address\": \"Model Town, Delhi\"\n  },\n  \"contactPerson\": {\n    \"name\": \"Inspector Priya Sharma\",\n    \"designation\": \"SHO\",\n    \"phone\": \"+91-9876543211\",\n    \"email\": \"sho.ps002@delhipolice.gov.in\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/stations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stations"]
+            },
+            "description": "Register a new police station"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Event Logs",
+      "item": [
+        {
+          "name": "Get Event Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/events?stationId={{stationId}}&severity=critical&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"],
+              "query": [
+                {
+                  "key": "stationId",
+                  "value": "{{stationId}}"
+                },
+                {
+                  "key": "deviceId",
+                  "value": "{{deviceId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "eventType",
+                  "value": "FILE_CREATED",
+                  "disabled": true
+                },
+                {
+                  "key": "severity",
+                  "value": "critical"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Retrieve event logs with filtering"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "Get Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts?stationId={{stationId}}&severity=critical&acknowledged=false&resolved=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts"],
+              "query": [
+                {
+                  "key": "stationId",
+                  "value": "{{stationId}}"
+                },
+                {
+                  "key": "severity",
+                  "value": "critical"
+                },
+                {
+                  "key": "acknowledged",
+                  "value": "false"
+                },
+                {
+                  "key": "resolved",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": "Retrieve alerts with filtering"
+          },
+          "response": []
+        },
+        {
+          "name": "Acknowledge Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/507f1f77bcf86cd799439013/acknowledge",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "507f1f77bcf86cd799439013", "acknowledge"]
+            },
+            "description": "Mark an alert as acknowledged"
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"user_123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/507f1f77bcf86cd799439013/resolve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "507f1f77bcf86cd799439013", "resolve"]
+            },
+            "description": "Mark an alert as resolved"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stats"]
+            },
+            "description": "Retrieve overall system statistics"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
